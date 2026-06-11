@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Academic Literature Semantic Network</title>
+
+    <script src="https://unpkg.com/3d-force-graph"></script>
+
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #050508;
+            font-family: Arial, sans-serif;
+        }
+
+        #3d-graph {
+            width: 100vw;
+            height: 100vh;
+        }
+
+        #control-panel {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            z-index: 10;
+        }
+
+        #control-panel h2 {
+            margin: 0;
+            color: cyan;
+        }
+
+        #control-panel p {
+            color: #aaa;
+        }
+
+        #meta-card {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 320px;
+            background: rgba(10, 10, 20, 0.95);
+            border: 1px solid cyan;
+            border-radius: 10px;
+            padding: 20px;
+            color: white;
+            display: none;
+            z-index: 20;
+        }
+
+        .card-header {
+            color: #ff007f;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .meta-label {
+            color: #aaaaaa;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .meta-value {
+            color: white;
+            margin-top: 4px;
+        }
+
+        .rec-box {
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(204,255,0,0.1);
+            border-left: 4px solid #ccff00;
+            color: #e5ff80;
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="control-panel">
+    <h2>Literature Citation Network</h2>
+    <p>Click nodes to explore relationships</p>
+</div>
+
+<div id="meta-card">
+    <div id="card-node-id" class="card-header">Node</div>
+
+    <div class="meta-label">Node Type</div>
+    <div id="card-node-group" class="meta-value">-</div>
+
+    <div class="meta-label">Category</div>
+    <div id="card-node-category" class="meta-value">-</div>
+
+    <div class="meta-label">Recommendation</div>
+    <div id="card-node-rec" class="rec-box">-</div>
+</div>
+
+<div id="3d-graph"></div>
+
+<script>
+
+const colorPalette = {
+    "Paper": "#00ffff",
+    "Domain": "#ff007f",
+    "Methodology": "#ccff00",
+    "Author": "#ffaa00"
+};
+
+const highlightNodes = new Set();
+const highlightLinks = new Set();
+
+const Graph = ForceGraph3D()
+(document.getElementById("3d-graph"))
+
+.jsonUrl("network_data.json")
+
+.nodeLabel(node =>
+    `${node.id}
+Type: ${node.group}`
+)
+
+.nodeColor(node => {
+    if (highlightNodes.size && !highlightNodes.has(node.id)) {
+        return "rgba(80,80,80,0.2)";
+    }
+
+    return colorPalette[node.group] || "#ffffff";
+})
+
+.nodeVal(node => {
+    if (node.group === "Domain") return 10;
+    if (node.group === "Methodology") return 8;
+    if (node.group === "Author") return 6;
+    return 4;
+})
+
+.linkLabel(link => link.label)
+
+.linkColor(link => {
+    if (highlightLinks.size && !highlightLinks.has(link)) {
+        return "rgba(80,80,80,0.1)";
+    }
+
+    if (link.label === "CITES") {
+        return "#00ffff";
+    }
+
+    return "#888888";
+})
+
+.linkWidth(link =>
+    highlightLinks.has(link) ? 4 : 1.5
+)
+
+.linkDirectionalParticles(link =>
+    highlightLinks.size === 0 || highlightLinks.has(link)
+        ? 2
+        : 0
+)
+
+.linkDirectionalParticleWidth(2)
+
+.linkDirectionalParticleSpeed(0.004)
+
+.onNodeClick(node => {
+
+    const distance = 120;
+
+    const distRatio =
+        1 + distance /
+        Math.hypot(node.x, node.y, node.z);
+
+    Graph.cameraPosition(
+        {
+            x: node.x * distRatio,
+            y: node.y * distRatio,
+            z: node.z * distRatio
+        },
+        node,
+        1500
+    );
+
+    highlightNodes.clear();
+    highlightLinks.clear();
+
+    highlightNodes.add(node.id);
+
+    Graph.graphData().links.forEach(link => {
+
+        const source =
+            typeof link.source === "object"
+            ? link.source.id
+            : link.source;
+
+        const target =
+            typeof link.target === "object"
+            ? link.target.id
+            : link.target;
+
+        if (source === node.id || target === node.id) {
+
+            highlightLinks.add(link);
+
+            highlightNodes.add(source);
+            highlightNodes.add(target);
+        }
+    });
+
+    document.getElementById("card-node-id").innerText =
+        node.id;
+
+    document.getElementById("card-node-group").innerText =
+        node.group;
+
+    document.getElementById("card-node-category").innerText =
+        node.category;
+
+    document.getElementById("card-node-rec").innerText =
+        node.rec;
+
+    document.getElementById("meta-card").style.display =
+        "block";
+
+    Graph
+        .nodeColor(Graph.nodeColor())
+        .linkColor(Graph.linkColor())
+        .linkWidth(Graph.linkWidth());
+})
+
+.onBackgroundClick(() => {
+
+    highlightNodes.clear();
+    highlightLinks.clear();
+
+    document.getElementById("meta-card").style.display =
+        "none";
+
+    Graph
+        .nodeColor(Graph.nodeColor())
+        .linkColor(Graph.linkColor())
+        .linkWidth(Graph.linkWidth());
+});
+
+</script>
+
+</body>
+</html>

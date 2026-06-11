@@ -1,0 +1,110 @@
+{
+  "nodes": [
+    {
+      "id": "Computer Vision",
+      "group": "Domain",
+      "category": "Academic Field",
+      "rec": "Review literature cross-sections."
+    },
+    {
+      "id": "Natural Language Processing",
+      "group": "Domain",
+      "category": "Academic Field",
+      "rec": "Review literature cross-sections."
+    },
+    {
+      "id": "Graph Neural Networks",
+      "group": "Methodology",
+      "category": "Core Algorithm",
+      "rec": "Benchmark runtime bottlenecks."
+    },
+    {
+      "id": "Transformer Architectures",
+      "group": "Methodology",
+      "category": "Core Algorithm",
+      "rec": "Benchmark runtime bottlenecks."
+    },
+    {
+      "id": "Dr_A_Vaswani",
+      "group": "Author",
+      "category": "Principal Investigator",
+      "rec": "Analyze collaboration patterns."
+    },
+    {
+      "id": "Dr_Y_LeCun",
+      "group": "Author",
+      "category": "Principal Investigator",
+      "rec": "Analyze collaboration patterns."
+    },
+    {
+      "id": "ViT-Scale: Scaling Vision Transformers for Dense Prediction",
+      "group": "Paper",
+      "category": "Published under Computer Vision",
+      "rec": "Verify citation weights."
+    },
+    {
+      "id": "BERT-Large: Pre-training of Deep Bidirectional Transformers",
+      "group": "Paper",
+      "category": "Published under Natural Language Processing",
+      "rec": "Verify citation weights."
+    },
+    {
+      "id": "Graph Attention Networks with Multi-Head Structural Alignment",
+      "group": "Paper",
+      "category": "Published under Graph AI",
+      "rec": "Verify citation weights."
+    }
+  ],
+  "links": [
+    {
+      "source": "ViT-Scale: Scaling Vision Transformers for Dense Prediction",
+      "target": "Computer Vision",
+      "label": "BELONGS_TO"
+    },
+    {
+      "source": "ViT-Scale: Scaling Vision Transformers for Dense Prediction",
+      "target": "Transformer Architectures",
+      "label": "UTILIZED"
+    },
+    {
+      "source": "Dr_A_Vaswani",
+      "target": "ViT-Scale: Scaling Vision Transformers for Dense Prediction",
+      "label": "AUTHORED"
+    },
+    {
+      "source": "BERT-Large: Pre-training of Deep Bidirectional Transformers",
+      "target": "Natural Language Processing",
+      "label": "BELONGS_TO"
+    },
+    {
+      "source": "BERT-Large: Pre-training of Deep Bidirectional Transformers",
+      "target": "Transformer Architectures",
+      "label": "UTILIZED"
+    },
+    {
+      "source": "Dr_A_Vaswani",
+      "target": "BERT-Large: Pre-training of Deep Bidirectional Transformers",
+      "label": "AUTHORED"
+    },
+    {
+      "source": "Graph Attention Networks with Multi-Head Structural Alignment",
+      "target": "Graph Neural Networks",
+      "label": "UTILIZED"
+    },
+    {
+      "source": "Dr_Y_LeCun",
+      "target": "Graph Attention Networks with Multi-Head Structural Alignment",
+      "label": "AUTHORED"
+    },
+    {
+      "source": "Graph Attention Networks with Multi-Head Structural Alignment",
+      "target": "ViT-Scale: Scaling Vision Transformers for Dense Prediction",
+      "label": "CITES"
+    },
+    {
+      "source": "BERT-Large: Pre-training of Deep Bidirectional Transformers",
+      "target": "ViT-Scale: Scaling Vision Transformers for Dense Prediction",
+      "label": "CITES"
+    }
+  ]
+}
